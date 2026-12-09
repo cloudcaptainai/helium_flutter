@@ -1,3 +1,6 @@
+## 3.3.18
+- Updated Helium Android dependency to 4.9.0
+
 ## 3.3.17
 - Updated helium-swift dependency to 4.16.0
 
