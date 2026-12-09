@@ -1,3 +1,6 @@
+## 3.3.18
+- Updated helium-swift dependency to 4.17.0
+
 ## 3.3.17
 - Updated helium-swift dependency to 4.16.0
 
