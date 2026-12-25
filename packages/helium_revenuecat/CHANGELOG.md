@@ -1,3 +1,8 @@
+## 3.4.0
+- Bumped to stay in sync with helium_flutter 3.4.0.
+- Updated helium-swift dependency to 4.18.1
+- Updated Helium Android dependency to 4.10.0
+
 ## 3.3.18
 - Updated helium-swift dependency to 4.17.0
 
