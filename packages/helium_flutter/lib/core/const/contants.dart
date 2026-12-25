@@ -18,6 +18,7 @@ const String onPaywallEntitledMethodName = 'onPaywallEntitled';
 const String onPaywallSkipMethodName = 'onPaywallSkip';
 const String onPaywallUnavailableMethodName = 'onPaywallUnavailable';
 const String getHeliumUserIdMethodName = 'getHeliumUserId';
+const String getDiagnosticInfoMethodName = 'getDiagnosticInfo';
 const String hideUpsellMethodName = 'hideUpsell';
 const String overrideUserIdMethodName = 'overrideUserId';
 const String clearCustomUserIdMethodName = 'clearCustomUserId';

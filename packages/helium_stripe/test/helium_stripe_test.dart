@@ -95,6 +95,8 @@ class MockHeliumFlutterPlatform
   @override
   Future<String?> getHeliumUserId() async => 'user_id';
   @override
+  Future<Map<String, dynamic>?> getDiagnosticInfo() async => null;
+  @override
   Future<bool> hideUpsell() async => true;
   @override
   Future<bool> hideAllUpsells() async => true;

@@ -62,6 +62,9 @@ class MockHeliumFlutterPlatform
   }
 
   @override
+  Future<Map<String, dynamic>?> getDiagnosticInfo() async => null;
+
+  @override
   Future<bool> hideUpsell() {
     return Future.value(true);
   }

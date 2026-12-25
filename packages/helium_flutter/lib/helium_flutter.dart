@@ -94,6 +94,14 @@ class HeliumFlutter {
   Future<String?> getHeliumUserId() =>
       HeliumFlutterPlatform.instance.getHeliumUserId();
 
+  /// Returns a snapshot of native SDK diagnostics, including a plain-text
+  /// `report`, or `null` if the snapshot could not be read.
+  ///
+  /// The fields may vary by SDK version and can contain account and payment
+  /// provider identifiers. Only share the snapshot in private support channels.
+  Future<Map<String, dynamic>?> getDiagnosticInfo() =>
+      HeliumFlutterPlatform.instance.getDiagnosticInfo();
+
   ///Hide currently visible Helium paywall.
   Future<bool> hideUpsell() => HeliumFlutterPlatform.instance.hideUpsell();
 
