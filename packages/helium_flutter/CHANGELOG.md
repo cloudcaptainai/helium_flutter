@@ -1,3 +1,8 @@
+## 3.4.0
+- Added `getDiagnosticInfo()` on iOS and Android to retrieve a native SDK diagnostics snapshot with a plain-text report for troubleshooting.
+- Updated helium-swift dependency to 4.18.1
+- Updated Helium Android dependency to 4.10.0
+
 ## 3.3.18
 - Updated helium-swift dependency to 4.17.0
 
