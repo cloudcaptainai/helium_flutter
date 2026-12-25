@@ -87,6 +87,8 @@ abstract class HeliumFlutterPlatform extends PlatformInterface {
   ///Gets helium user id
   Future<String?> getHeliumUserId();
 
+  Future<Map<String, dynamic>?> getDiagnosticInfo();
+
   ///Returns bool based on paywall loaded or not
   Future<bool> paywallsLoaded();
 

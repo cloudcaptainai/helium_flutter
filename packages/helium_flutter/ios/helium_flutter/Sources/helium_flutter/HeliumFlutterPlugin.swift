@@ -91,6 +91,8 @@ public class HeliumFlutterPlugin: NSObject, FlutterPlugin {
             result(hideUpsell())
         case "getHeliumUserId":
             result(getHeliumUserId())
+        case "getDiagnosticInfo":
+            result(getDiagnosticInfo())
         case "paywallsLoaded":
             result(paywallsLoaded())
         case "overrideUserId":
@@ -545,6 +547,16 @@ public class HeliumFlutterPlugin: NSObject, FlutterPlugin {
 
     public func getHeliumUserId() -> String? {
         return Helium.identify.userId
+    }
+
+    private func getDiagnosticInfo() -> [String: Any]? {
+        let info = Helium.shared.getDiagnosticInfo()
+        guard let data = try? JSONEncoder().encode(info),
+              var fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+            return nil
+        }
+        fields["report"] = info.report
+        return fields
     }
 
     public func paywallsLoaded() -> Bool {

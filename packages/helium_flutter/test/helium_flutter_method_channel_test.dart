@@ -98,6 +98,43 @@ void main() {
   test(getHeliumUserIdMethodName, () async {
     expect(await platform.getHeliumUserId(), 'Test');
   });
+
+  group('getDiagnosticInfo', () {
+    final helium = HeliumFlutter();
+
+    void mockDiagnosticInfo(Future<Object?> Function() respond) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+        return call.method == 'getDiagnosticInfo' ? await respond() : null;
+      });
+    }
+
+    test('returns the report and all native fields', () async {
+      const snapshot = {
+        'report': 'Diagnostic report',
+        'heliumSessionId': 'session',
+        'newField': {'value': 42},
+      };
+      mockDiagnosticInfo(() async => snapshot);
+
+      expect(await helium.getDiagnosticInfo(), snapshot);
+    });
+
+    test('returns null when native has no snapshot', () async {
+      mockDiagnosticInfo(() async => null);
+
+      expect(await helium.getDiagnosticInfo(), isNull);
+    });
+
+    test('returns null when the native call fails', () async {
+      mockDiagnosticInfo(() async {
+        throw PlatformException(code: 'UNAVAILABLE');
+      });
+
+      expect(await helium.getDiagnosticInfo(), isNull);
+    });
+  });
+
   test(hideUpsellMethodName, () async {
     expect(await platform.hideUpsell(), true);
   });

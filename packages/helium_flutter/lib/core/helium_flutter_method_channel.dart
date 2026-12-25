@@ -273,6 +273,17 @@ class HeliumFlutterMethodChannel extends HeliumFlutterPlatform {
   }
 
   @override
+  Future<Map<String, dynamic>?> getDiagnosticInfo() async {
+    try {
+      return await methodChannel.invokeMapMethod<String, dynamic>(
+        getDiagnosticInfoMethodName,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<bool> hideUpsell() async {
     final result = await methodChannel.invokeMethod<bool>(
       hideUpsellMethodName,

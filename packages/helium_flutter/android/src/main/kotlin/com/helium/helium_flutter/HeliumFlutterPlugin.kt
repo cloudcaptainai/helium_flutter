@@ -250,6 +250,15 @@ class HeliumFlutterPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
         val userId = Helium.identity.userId
         result.success(userId)
       }
+      "getDiagnosticInfo" -> {
+        try {
+          val info = Helium.getDiagnosticInfo()
+          val fields = gson.fromJson(gson.toJsonTree(info), Map::class.java)
+          result.success(fields + ("report" to info.report))
+        } catch (e: Exception) {
+          result.success(null)
+        }
+      }
       "paywallsLoaded" -> {
         val status = (Helium.shared.downloadStatus as? StateFlow<HeliumConfigStatus>)?.value
         val isLoaded = status is HeliumConfigStatus.DownloadSuccess
